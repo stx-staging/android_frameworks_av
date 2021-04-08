@@ -127,10 +127,11 @@ public:
      * When @c pipelineFull() returns true, the feed is temporarily throttled to prevent
      * memory page exhaustion and buffer pool starvations.
      *
+     * @param pipelineRoom additional work items that pipeline can take before getting full.
      * @return true if the number of in-flight frames meets or exceeds total delay
      *         capacities; false otherwise.
      */
-    bool pipelineFull() const;
+    bool pipelineFull(size_t *pipelineRoom = nullptr) const;
 
     /**
      * Return elapsed processing time of a work item, nth from the longest
